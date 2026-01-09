@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nazlı Pilates Studio | Etimesgut</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#7a4df2;
+      --bg:#ffffff;
+      --text:#1e1e1e;
+      --card:#f4f4f4;
+      --shadow:0 15px 40px rgba(0,0,0,.12);
+    }
+    body.dark{
+      --bg:#121212;
+      --text:#f1f1f1;
+      --card:#1f1f1f;
+      --shadow:0 15px 40px rgba(0,0,0,.4);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:background .4s,color .4s;
+    }
+
+    header{
+      height:100vh;
+      background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+      url('https://images.unsplash.com/photo-1554344058-8d7f8b57a7f0');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      animation:fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    header h1{font-size:3rem}
+    header p{margin:20px auto;max-width:700px}
+
+    .btn{
+      background:var(--primary);
+      color:#fff;
+      padding:14px 36px;
+      border-radius:30px;
+      border:none;
+      cursor:pointer;
+      font-weight:500;
+      transition:.3s;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(122,77,242,.4)}
+
+    section{padding:80px 10%}
+    .title{text-align:center;margin-bottom:50px}
+    .title h2{color:var(--primary);font-size:2.3rem}
+
+    .services,.prices,.gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:30px;
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      transition:.4s;
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 20px 50px rgba(122,77,242,.25);
+    }
+
+    .gallery img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:18px;
+      transition:.4s;
+    }
+    .gallery img:hover{transform:scale(1.06)}
+
+    /* FORM */
+    form{
+      background:var(--card);
+      padding:45px;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      max-width:900px;
+      margin:0 auto;
+      animation:fadeIn 1s ease;
+    }
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+    input,select,textarea{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      font-family:'Poppins';
+      transition:.3s;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(122,77,242,.25);
+    }
+    textarea,button{grid-column:1/-1}
+
+    iframe{width:100%;height:350px;border-radius:22px;border:0;box-shadow:var(--shadow)}
+
+    footer{
+      background:#0d0d0d;
+      color:#ccc;
+      padding:60px 10%;
+    }
+    footer .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+    }
+    footer h4{color:#fff;margin-bottom:10px}
+
+    .whatsapp{
+      position:fixed;
+      right:25px;
+      bottom:25px;
+      background:#25d366;
+      color:#fff;
+      padding:15px 22px;
+      border-radius:50px;
+      font-weight:600;
+      box-shadow:0 10px 30px rgba(0,0,0,.3);
+      transition:.3s;
+    }
+    .whatsapp:hover{transform:scale(1.1)}
+
+    .toggle{
+      position:fixed;
+      left:25px;
+      bottom:25px;
+      background:var(--primary);
+      color:#fff;
+      padding:14px 18px;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:14px;
+      box-shadow:var(--shadow);
+    }
+
+    @media(max-width:900px){
+      .form-grid{grid-template-columns:1fr}
+      header h1{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+
+<div class="toggle" onclick="toggleDark()">🌙 Dark</div>
+
+<header>
+  <div>
+    <h1>Nazlı Pilates Studio</h1>
+    <p>Etimesgut’ta premium reformer pilates deneyimi</p>
+    <a href="#randevu" class="btn">Online Randevu Al</a>
+  </div>
+</header>
+
+<section>
+  <div class="title"><h2>Hizmetler</h2></div>
+  <div class="services">
+    <div class="card">Reformer Pilates</div>
+    <div class="card">Bireysel Ders</div>
+    <div class="card">Hamile Pilatesi</div>
+    <div class="card">Postür & Rehabilitasyon</div>
+  </div>
+</section>
+
+<section>
+  <div class="title"><h2>Paketler</h2></div>
+  <div class="prices">
+    <div class="card"><h3>8 Ders</h3><p>₺XXXX</p></div>
+    <div class="card"><h3>12 Ders</h3><p>₺XXXX</p></div>
+    <div class="card"><h3>Bireysel Premium</h3><p>₺XXXX</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="title"><h2>Stüdyomuzdan Kareler</h2></div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&q=70">
+    <img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=800&q=70">
+    <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=800&q=70">
+  </div>
+</section>
+
+<section id="randevu">
+  <div class="title"><h2>Online Randevu</h2></div>
+  <form onsubmit="sendWhatsApp(event)">
+    <div class="form-grid">
+      <input id="name" placeholder="Ad Soyad" required>
+      <input id="phone" placeholder="Telefon" required>
+      <select id="service"><option>Reformer Pilates</option><option>Bireysel Ders</option></select>
+      <input type="date" required>
+      <textarea id="note" placeholder="Ek not (opsiyonel)"></textarea>
+      <button class="btn">WhatsApp’tan Randevu Oluştur</button>
+    </div>
+  </form>
+</section>
+
+<section>
+  <div class="title"><h2>Konum</h2></div>
+  <iframe src="https://www.google.com/maps?q=Etimesgut%20Ankara&output=embed"></iframe>
+</section>
+
+<footer>
+  <div class="grid">
+    <div><h4>Nazlı Pilates Studio</h4><p>Etimesgut / Ankara</p></div>
+    <div><h4>İletişim</h4><p>WhatsApp</p></div>
+    <div><h4>Saatler</h4><p>09:00 – 21:00</p></div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/905555555555">WhatsApp</a>
+
+<script>
+function sendWhatsApp(e){
+  e.preventDefault();
+  const msg=`Merhaba ben ${name.value}, ${service.value} için randevu almak istiyorum.`;
+  window.open(`https://wa.me/905555555555?text=${encodeURIComponent(msg)}`);
+}
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
